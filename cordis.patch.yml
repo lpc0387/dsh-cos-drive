@@ -1,0 +1,8 @@
+# dsh-cos-drive bundle patch: mount the plugin and its local management page.
+- insert:
+    - id: dsh-cos-drive
+      name: dsh-cos-drive
+      config:
+        # Local only. The personal URL is printed by the plugin and returned by cos_status.
+        port: 8799
+        bind: 127.0.0.1

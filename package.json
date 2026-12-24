@@ -1,0 +1,43 @@
+{
+  "name": "dsh-cos-drive",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tencent Cloud COS personal drive for DSH: upload files by path, signed download links, and bucket file management.",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "cos.js",
+    "temp-uploads.js",
+    "page.js",
+    "client.js",
+    "cli.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "vendor/cos.cjs"
+  ],
+  "scripts": {
+    "test": "node test.mjs",
+    "build:client": "node build-client.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
